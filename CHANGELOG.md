@@ -21,8 +21,9 @@ like. All times are CEST (UTC+2) as in `git log`, deployment times are given in 
 | [0.2.0](#020) | 2026-09-21 17:55 CEST (15:55 UTC) | 4 | Favicon, static file caching, mobile menu fix, Thymeleaf warning |
 | [0.1.0](#010) | 2026-09-21 00:07 CEST (2026-09-20 22:07 UTC) | 3 | Search rewrite and production clean-up |
 
-16 commits (as of `f6f45ad`), 63 files changed (27 new, 36 modified, none deleted), +2582 / -142 lines, of which
-+1028 / -130 in `src/main` and +1013 / -1 in `src/test` (11 new test classes, 80 tests). The rest is documentation.
+18 commits (as of `3dcb2cf`), 52 files changed (27 new, 25 modified, none deleted), +2678 / -134 lines, of which
++1021 / -123 in `src/main` and +1012 in `src/test` (11 new test classes). The rest is mostly documentation.
+80 tests run, 77 pass; the 3 failures are older than this branch (see "Known issues").
 
 ## For the call: what to look at
 
@@ -111,7 +112,8 @@ the "Genres", "Type" and "Content Filters" advanced options actually do somethin
 ## [0.6.0]
 <a id="060"></a>
 
-**Released:** 2026-09-22 20:43 CEST (18:43 UTC). Image built from `f6f45ad`. 80 tests pass.
+**Released:** 2026-09-22 20:43 CEST (18:43 UTC). Image built from `f6f45ad`. 80 tests run, 77 pass (the 3 failures are listed under "Known
+issues").
 
 ### Advanced options: real Genres/Type filters and Content Filters
 The "Advanced Options" panel already had a "Genres" list, a "Type" list and two content-filter checkboxes,
