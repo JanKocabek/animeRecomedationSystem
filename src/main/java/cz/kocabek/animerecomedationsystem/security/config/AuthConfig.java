@@ -21,13 +21,15 @@ public class AuthConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http.authorizeHttpRequests(requests -> requests
-                        .requestMatchers("/", "/main", "/submit", "/result", "/result/submit", "/register", "/assets/**", "/error","/anime/*","/actuator/**")
+                        .requestMatchers("/", "/main", "/submit", "/result", "/result/submit", "/search/suggest", "/register", "/assets/**", "/favicon.ico", "/error","/anime/*","/actuator/**")
                         .permitAll()
                         .anyRequest()
                         .authenticated()
                 )
                 .formLogin(form -> form
-                        .loginPage("/").loginProcessingUrl("/login")
+                        // "/" is the application itself now (it redirects to /main); the sign-in page is /login.
+                        // Failed sign-ins go to /login?error and sign-outs to /login?logout (Spring's defaults).
+                        .loginPage("/login").loginProcessingUrl("/login")
                         .defaultSuccessUrl("/main", true)
                         .permitAll()
                         .successHandler(successHandler))

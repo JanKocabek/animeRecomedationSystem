@@ -10,14 +10,21 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.lang.NonNull;
 
 import cz.kocabek.animerecomedationsystem.recommendation.dto.AnimeDto;
+import cz.kocabek.animerecomedationsystem.recommendation.dto.AnimeTypeRatingInfo;
 import cz.kocabek.animerecomedationsystem.recommendation.entity.Anime;
 
 public interface AnimeRepository extends JpaRepository<Anime, Long> {
 
     Iterable<Anime> findTop5ByGenres_GenreName(@NonNull String genreName);
 
-    @Query("select a.id from Anime a where  a.name = ?1")
-    Optional<Long> getAnimeIdByName(@NonNull String name);
+    @Query("""
+            select new cz.kocabek.animerecomedationsystem.recommendation.dto.AnimeTypeRatingInfo(a.id, a.type, a.rating)
+                        from Anime a
+                        where a.id in :animeIds""")
+    List<AnimeTypeRatingInfo> getTypeAndRatingByIds(@Param("animeIds") @NonNull Collection<Long> animeIds);
+
+    @Query("select distinct a.type from Anime a where a.type is not null and a.type <> '' order by a.type")
+    List<String> findDistinctTypes();
 
     @Query("""
             select new cz.kocabek.animerecomedationsystem.recommendation.dto.AnimeDto(a.id,a.name,a.score,a.imageURL)
@@ -25,9 +32,6 @@ public interface AnimeRepository extends JpaRepository<Anime, Long> {
                         where a.id  in :animeIds
                         order by a.score DESC""")
     List<AnimeDto> getAnimeInfoListOrderByScore(@Param("animeIds") @NonNull Collection<Long> animeIds);
-
-    @Query("select a.id from Anime a where a.englishName =?1")
-    Optional<Long> getAnimeIdByEnglishName(String englishName);
 
     @Query("select a.name from Anime a where a.id in :animeIds")
     Collection<String> getAnimeNamesByIds(Collection<Long> animeIds);
