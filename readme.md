@@ -1,4 +1,4 @@
-# LIVE CURRENT ALPHA VERSION new version in preparation
+# LIVE CURRENT ALPHA VERSION :https://anime.bachelor-tech.com/
 # THIS README is under development; the current information here is outdated.
 # The information here will be made accurate and precise as soon as possible.
 ## Table of Contents
